@@ -1,0 +1,8 @@
+1. What would happen if @Retention(RetentionPolicy.RUNTIME) were forgotten?
+If the annotation used the default CLASS retention (or SOURCE retention), it would not be available to normal runtime reflection. Calls such as getAnnotation() would return null, so CampusBoot could not discover components, values, ranges, or routes at runtime.
+
+2. Map each CampusBoot annotation to its Spring Boot equivalent and name one missing feature.
+@Component maps to Spring's @Component, @Value maps to Spring's @Value, @Range is similar in purpose to validation constraints such as @Min/@Max (often used with @Validated), and @Route is closest to Spring MVC's @GetMapping. Real Spring also supports component scanning, dependency injection between beans, HTTP request handling, configuration profiles, and many other features; this mini-framework implements only a small subset.
+
+3. Why is setAccessible(true) powerful and risky?
+It allows reflection to read or modify private members that ordinary Java access rules would normally restrict. This is powerful for framework features such as field injection, but risky because it can break encapsulation, create unexpected state changes, and may be restricted by Java's module/security boundaries.
